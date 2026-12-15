@@ -149,23 +149,25 @@ const MAINTENANCE_HTML = `<!DOCTYPE html>
 </body>
 </html>`;
 
-export async function onRequest(context) {
-  const url = new URL(context.request.url);
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
 
-  if (ALLOWED_PATHS.has(url.pathname)) {
-    return context.next();
-  }
+    if (ALLOWED_PATHS.has(url.pathname)) {
+      return env.ASSETS.fetch(request);
+    }
 
-  return new Response(MAINTENANCE_HTML, {
-    status: 503,
-    statusText: 'Service Unavailable',
-    headers: {
-      'Content-Type': 'text/html; charset=utf-8',
-      'Retry-After': '86400',
-      'Cache-Control': 'no-store, no-cache, must-revalidate, max-age=0',
-      'X-Content-Type-Options': 'nosniff',
-      'X-Frame-Options': 'SAMEORIGIN',
-      'Referrer-Policy': 'strict-origin-when-cross-origin',
-    },
-  });
-}
+    return new Response(MAINTENANCE_HTML, {
+      status: 503,
+      statusText: 'Service Unavailable',
+      headers: {
+        'Content-Type': 'text/html; charset=utf-8',
+        'Retry-After': '86400',
+        'Cache-Control': 'no-store, no-cache, must-revalidate, max-age=0',
+        'X-Content-Type-Options': 'nosniff',
+        'X-Frame-Options': 'SAMEORIGIN',
+        'Referrer-Policy': 'strict-origin-when-cross-origin',
+      },
+    });
+  },
+};

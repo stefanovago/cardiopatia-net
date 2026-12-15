@@ -1,0 +1,6 @@
+wrangler.jsonc
+maintenance-worker.js
+.assetsignore
+.gitignore
+.git
+*.pptx
